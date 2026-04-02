@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+  <head>
+    <meta content='width=device-width, initial-scale=1' name='viewport'/>
+    <title><data:blog.pageTitle/></title>
+    <b:include data='blog' name='all-head-content'/>
+    <script src='https://cdn.tailwindcss.com'></script>
+    <b:skin><![CDATA[
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #F6F7FB;
+        color: #0f172a;
+      }
+      .post-body img {
+        max-width: 100%;
+        height: auto;
+      }
+    ]]></b:skin>
+  </head>
+
+  <body class='min-h-screen bg-[#F6F7FB] text-slate-900'>
+    <section class='border-b border-slate-200 bg-white'>
+      <div class='mx-auto max-w-7xl px-6 py-6 lg:px-8'>
+        <div class='flex flex-col gap-4 md:flex-row md:items-center md:justify-between'>
+          <div>
+            <p class='text-sm font-semibold uppercase tracking-[0.25em] text-[#7A2E3A]'>
+              <data:blog.title/>
+            </p>
+            <h1 class='mt-2 text-2xl font-bold sm:text-3xl'>Support the brain, not the behavior.</h1>
+          </div>
+          <div class='flex gap-3'>
+            <a class='rounded-2xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-50' href='#about'>
+              Learn More
+            </a>
+            <a class='rounded-2xl bg-[#7A2E3A] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90' href='#connect'>
+              Connect
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='mx-auto max-w-7xl px-6 py-10 lg:px-8 lg:py-12'>
+      <div class='rounded-[2rem] bg-[#6B7A99] p-8 text-white shadow-xl sm:p-10'>
+        <p class='text-sm font-semibold uppercase tracking-[0.2em] text-pink-200'>Latest from the blog</p>
+        <h2 class='mt-4 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl'>Pain into purpose.</h2>
+        <p class='mt-6 max-w-2xl text-lg leading-8 text-slate-100'>
+          This Blogger-ready layout keeps your mission message at the top while automatically rendering your most recent posts below.
+        </p>
+      </div>
+    </section>
+
+    <section class='mx-auto max-w-7xl px-6 py-2 lg:px-8 lg:py-6'>
+      <b:section class='main' id='main' showaddelement='yes'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'>
+          <b:includable id='main' var='top'>
+            <b:loop values='data:posts' var='post'>
+              <article class='mb-8 rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-slate-200'>
+                <h2 class='text-2xl font-bold text-[#7A2E3A]'>
+                  <a class='hover:underline' expr:href='data:post.url'><data:post.title/></a>
+                </h2>
+                <p class='mt-2 text-sm text-slate-500'>
+                  <data:post.dateHeader/>
+                </p>
+                <div class='post-body entry-content mt-5 leading-7 text-slate-700'>
+                  <data:post.body/>
+                </div>
+              </article>
+            </b:loop>
+
+            <b:if cond='data:newerPageUrl'>
+              <a class='mr-3 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50' expr:href='data:newerPageUrl'>
+                Newer Posts
+              </a>
+            </b:if>
+            <b:if cond='data:olderPageUrl'>
+              <a class='rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50' expr:href='data:olderPageUrl'>
+                Older Posts
+              </a>
+            </b:if>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </section>
+
+    <section id='about' class='mx-auto max-w-7xl px-6 py-8 lg:px-8 lg:py-12'>
+      <div class='rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-slate-200'>
+        <p class='text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7A99]'>About</p>
+        <h3 class='mt-4 text-3xl font-bold leading-tight'>A different response for children and families</h3>
+        <p class='mt-5 text-lg leading-8 text-slate-700'>
+          P2P Pain2Purpose exists to shift the conversation around ADHD, discipline, and child development.
+        </p>
+      </div>
+    </section>
+
+    <section id='connect' class='mx-auto max-w-7xl px-6 py-10 lg:px-8 lg:py-14'>
+      <div class='rounded-[2rem] bg-[#7A2E3A] p-8 text-white shadow-xl lg:p-12'>
+        <p class='text-sm font-semibold uppercase tracking-[0.2em] text-pink-200'>Join the movement</p>
+        <h3 class='mt-4 text-3xl font-bold sm:text-4xl'>Move from behavior control to brain support.</h3>
+        <p class='mt-4 max-w-2xl text-lg leading-8 text-rose-100'>
+          Customize this section in Blogger's Theme editor with your contact links and calls to action.
+        </p>
+      </div>
+    </section>
+  </body>
+</html>
